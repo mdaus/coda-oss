@@ -75,7 +75,7 @@ else()
     endif()
 
     install(TARGETS ${TARGET_NAME}
-            EXPORT ${CODA_EXPORT_SET_NAME}
+            EXPORT coda-ossTargets
             ${CODA_INSTALL_OPTION}
             LIBRARY DESTINATION "${CODA_STD_PROJECT_LIB_DIR}"
             ARCHIVE DESTINATION "${CODA_STD_PROJECT_LIB_DIR}")

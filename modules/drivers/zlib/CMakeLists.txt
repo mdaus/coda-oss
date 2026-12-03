@@ -118,7 +118,7 @@ endif()
 target_compile_definitions(minizip PUBLIC -DNOCRYPT -DNOUNCRYPT)
 
 install(TARGETS z minizip
-        EXPORT ${CODA_EXPORT_SET_NAME}
+        EXPORT coda-ossTargets
         ${CODA_INSTALL_OPTION}
         LIBRARY DESTINATION "${CODA_STD_PROJECT_LIB_DIR}"
         ARCHIVE DESTINATION "${CODA_STD_PROJECT_LIB_DIR}")
