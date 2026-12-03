@@ -25,7 +25,7 @@ if(CODA_ENABLE_HDF5)
     FetchContent_MakeAvailable(hdf5)
 
     coda_add_module(${MODULE_NAME} VERSION 2.2.0 DEPS hdf5-static hdf5_cpp-static)
-    install(TARGETS hdf5-static hdf5_cpp-static EXPORT ${CODA_EXPORT_SET_NAME} ${CODA_INSTALL_OPTION})
+    install(TARGETS hdf5-static hdf5_cpp-static EXPORT coda-ossTargets ${CODA_INSTALL_OPTION})
 
 else()
     message("${MODULE_NAME} will not be built since HDF5 is not enabled")

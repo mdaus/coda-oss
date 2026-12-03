@@ -230,8 +230,11 @@ macro(coda_initialize_build)
 
     endif()
 
-    # all targets should be installed using this export set
-    set(CODA_EXPORT_SET_NAME "${CMAKE_PROJECT_NAME}Targets")
+    # Top level project export set.
+    #
+    # This is only used to assign targets to the top level export, as internal functions use a project-specific
+    # export set so that the configurations are all installed for "find_package" commands
+    set(CODA_DEFAULT_EXPORT_SET_NAME "${CMAKE_PROJECT_NAME}Targets")
 
     if (NOT CODA_SKIP_SYSTEM_DEPENDENCIES)
         include(CodaFindSystemDependencies)
@@ -266,22 +269,17 @@ endfunction()
 #
 # All arguments are forwarded as PATH_VARS to configure_package_config_file.
 function(coda_generate_package_config)
-    # only run if we are the top level project
-    if ("${CMAKE_PROJECT_NAME}" STREQUAL "${PROJECT_NAME}")
-        # generate a CMake module to import this project's targets into downstream projects
-        install(EXPORT ${CODA_EXPORT_SET_NAME}
-                DESTINATION "${CODA_STD_PROJECT_LIB_DIR}/cmake")
-
-        # create a wrapper module for the above to allow additional configuration
-        include(CMakePackageConfigHelpers)
-        configure_package_config_file(
-            "cmake/${CMAKE_PROJECT_NAME}Config.cmake.in"
-            "${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_PROJECT_NAME}Config.cmake"
-            INSTALL_DESTINATION "lib/cmake"
-            PATH_VARS ${ARGN})
-        install(FILES "${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_PROJECT_NAME}Config.cmake"
-                DESTINATION "lib/cmake")
-    endif()
+    set(DEST "lib/cmake/${PROJECT_NAME}")
+    # generate a CMake module to import this project's targets into downstream projects
+    install(EXPORT "${PROJECT_NAME}Targets" DESTINATION ${DEST})
+    # create a wrapper module for the above to allow additional configuration
+    include(CMakePackageConfigHelpers)
+    configure_package_config_file(
+        "cmake/${PROJECT_NAME}Config.cmake.in"
+        "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+        INSTALL_DESTINATION ${DEST}
+        PATH_VARS ${ARGN})
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake" DESTINATION ${DEST})
 endfunction()
 
 
@@ -583,7 +581,7 @@ function(coda_add_module MODULE_NAME)
 
     # Set up install destinations for binaries
     install(TARGETS ${target_name}
-            EXPORT ${CODA_EXPORT_SET_NAME}
+            EXPORT "${PROJECT_NAME}Targets"
             ${CODA_INSTALL_OPTION}
             LIBRARY DESTINATION "${CODA_STD_PROJECT_LIB_DIR}"
             ARCHIVE DESTINATION "${CODA_STD_PROJECT_LIB_DIR}"
@@ -710,7 +708,7 @@ function(coda_add_swig_python_module)
 
     # install the compiled extension library
     install(TARGETS ${ARG_TARGET}
-            EXPORT ${CODA_EXPORT_SET_NAME}
+            EXPORT "${PROJECT_NAME}Targets"
             DESTINATION "${CODA_PYTHON_SITE_PACKAGES}/${ARG_PACKAGE}"
             ${CODA_INSTALL_OPTION})
 

@@ -46,7 +46,7 @@ target_include_directories(TestCase INTERFACE
     "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
     "$<INSTALL_INTERFACE:include>")
 install(FILES "include/TestCase.h" DESTINATION "${CODA_STD_PROJECT_INCLUDE_DIR}")
-install(TARGETS TestCase EXPORT ${CODA_EXPORT_SET_NAME})
+install(TARGETS TestCase EXPORT coda-ossTargets)
 
 # common configuration checks, used by config and sys modules
 test_big_endian(BIGENDIAN)
