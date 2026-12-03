@@ -234,7 +234,7 @@ macro(coda_initialize_build)
     #
     # This is only used to assign targets to the top level export, as internal functions use a project-specific
     # export set so that the configurations are all installed for "find_package" commands
-    set(CODA_DEFAULT_EXPORT_SET_NAME "${CMAKE_PROJECT_NAME}Targets")
+    set(CODA_EXPORT_SET_NAME "${CMAKE_PROJECT_NAME}Targets")
 
     if (NOT CODA_SKIP_SYSTEM_DEPENDENCIES)
         include(CodaFindSystemDependencies)
