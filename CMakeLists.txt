@@ -30,7 +30,7 @@ if (${CMAKE_PROJECT_NAME} STREQUAL coda-oss)
         include(CheckCompilerFlag)
         check_compiler_flag(CXX "-Wc++2a-compat" HAS_CPP20_FLAG)
         if (HAS_CPP20_FLAG)
-            add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:-Wno-c++2a-compat>")
+            add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:-Wno-error=c++2a-compat>")
         endif()
 
     endif()
@@ -39,17 +39,6 @@ if (${CMAKE_PROJECT_NAME} STREQUAL coda-oss)
     include(CodaBuild)
 
     coda_initialize_build()
-
-    # install our cmake build modules for downstream use
-    install(DIRECTORY "cmake/"
-            DESTINATION "${CODA_STD_PROJECT_LIB_DIR}/cmake/"
-            FILES_MATCHING PATTERN "*.cmake")
-
-    # If the package version is defined, write a version file for find_package
-    set(version_file "${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_PROJECT_NAME}ConfigVersion.cmake")
-    include(CMakePackageConfigHelpers)
-    write_basic_package_version_file(${version_file} VERSION ${CMAKE_PROJECT_VERSION} COMPATIBILITY SameMajorVersion)
-    install(FILES ${version_file} DESTINATION "lib/cmake")
 
 endif()
 
@@ -61,3 +50,11 @@ set(JARS_DIR ${CODA_STD_PROJECT_LIB_DIR} CACHE INTERNAL
 set(SWIG_INCLUDE_DIR "${CODA_STD_PROJECT_INCLUDE_DIR}/swig" CACHE INTERNAL
     "path to installed SWIG includes, needed by downstream projects")
 coda_generate_package_config(JARS_DIR SWIG_INCLUDE_DIR)
+
+# install our cmake build modules for downstream use
+install(DIRECTORY "cmake/" DESTINATION "lib/cmake/coda-oss/" FILES_MATCHING PATTERN "*.cmake")
+# If the package version is defined, write a version file for find_package
+set(version_file "${CMAKE_CURRENT_BINARY_DIR}/coda-ossConfigVersion.cmake")
+include(CMakePackageConfigHelpers)
+write_basic_package_version_file(${version_file} VERSION ${PROJECT_VERSION} COMPATIBILITY SameMajorVersion)
+install(FILES ${version_file} DESTINATION "lib/cmake/coda-oss")
